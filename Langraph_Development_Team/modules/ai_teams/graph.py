@@ -12,7 +12,7 @@ def create_chat_model():
         max_retries=6,
     )
 
-def build_team(model=None)
+def build_team(model=None):
 
     model = create_chat_model()
 

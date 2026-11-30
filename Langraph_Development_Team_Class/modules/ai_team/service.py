@@ -6,6 +6,7 @@ from fastapi import HTTPException
 from sqlmodel import Session
 
 from core.database.postgres import Run, engine
+from langfuse.langchain import CallbackHandler
 from modules.ai_team.graph import build_team
 
 _team = None
@@ -63,7 +64,11 @@ def prepare(message, parent_id=None):
             messages = [("user", parent.message), ("assistant", parent.answer)]
 
     messages.append(("user", message))
-    config = {"configurable": {"files": files}, "recursion_limit": 60}
+    config = {"configurable": {"files": files},
+            "recursion_limit": 60,
+            "callbacks" : [CallbackHandler()],
+            "run-name" : "ai-development-team-dev"
+            }
     return messages, files, config
 
 
